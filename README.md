@@ -1,6 +1,6 @@
 # kingdom-guard
 
-Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.
+Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.1 (fixes the plugin hook when its install path contains spaces).
 
 Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook that blocks these with exit code 2 and tells the agent why.
 
@@ -9,7 +9,7 @@ Agents run `git add .`, commit a teammate's half-done file, hop branches, read `
 ```bash
 git clone https://github.com/Lio2K/kingdom-guard && cd kingdom-guard
 bash demo.sh                                   # same commit, before and after
-python3 -m unittest discover -p 'test_*.py'    # 27 tests, needs python3 and git
+python3 -m unittest discover -p 'test_*.py'    # 28 tests, needs python3 and git
 ```
 The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unrelated file. After: the guard blocks the bulk add, the secrets read, the branch switch and the out-of-scope commit, and allows the in-scope one.
 
@@ -32,6 +32,8 @@ The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unre
 Config (`.kingdom-guard.json`, merged over `config.default.json`): `rules`, `secret_globs`, `secret_allow`, `allow_write_dirs`.
 
 ## Team governance: `kg.py`
+
+Installed as a plugin? You still need to clone this repo to use `kg.py`, and run it from your project's folder (`python3 /path/to/kingdom-guard/kg.py …`). The commands below use the short form.
 
 ```bash
 python3 kg.py add "fix login" --paths src/auth,docs/auth.md   # queue a task with its paths
