@@ -5,6 +5,7 @@
   install.py --uninstall [--settings ...]         removes only our entry
 Idempotent: running twice adds the hook once. Standard library only."""
 import json
+import shlex
 import shutil
 import sys
 import time
@@ -16,7 +17,7 @@ MARK = "kingdom-guard"
 
 def entry():
     return {"matcher": "Bash|Read|Write|Edit|MultiEdit|NotebookEdit",
-            "hooks": [{"type": "command", "command": "python3 %s  # %s" % (HERE / "guard.py", MARK)}]}
+            "hooks": [{"type": "command", "command": "python3 %s  # %s" % (shlex.quote(str(HERE / "guard.py")), MARK)}]}
 
 
 def main(argv):

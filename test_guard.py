@@ -211,6 +211,23 @@ class Installer(unittest.TestCase):
             install.main(["--uninstall", "--settings", str(s)])
             self.assertEqual(len(json.loads(s.read_text())["hooks"]["PreToolUse"]), 1)
 
+    def test_installed_command_survives_spaces_in_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            clone = Path(d) / "my clone with spaces"
+            clone.mkdir()
+            for name in ("install.py", "guard.py", "config.default.json"):
+                shutil.copy(HERE / name, clone / name)
+            s = Path(d) / "settings.json"
+            subprocess.run([sys.executable, str(clone / "install.py"), "--settings", str(s)], check=True,
+                           capture_output=True)
+            command = json.loads(s.read_text())["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+            env = {k: v for k, v in os.environ.items() if not k.startswith(("KG_", "CLAUDE_PROJECT"))}
+            env["KG_PROJECT"] = d
+            for cmd, code in (("git status", 0), ("git add -A", 2)):
+                call = json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": d})
+                p = subprocess.run(command, shell=True, input=call, text=True, capture_output=True, env=env)
+                self.assertEqual(p.returncode, code, p.stderr)
+
     def test_invalid_json_untouched(self):
         with tempfile.TemporaryDirectory() as d:
             s = Path(d) / "settings.json"
