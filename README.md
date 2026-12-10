@@ -1,6 +1,6 @@
 # kingdom-guard
 
-Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.1 (fixes the plugin hook when its install path contains spaces).
+Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.2.
 
 Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook that blocks these with exit code 2 and tells the agent why.
 
@@ -9,7 +9,7 @@ Agents run `git add .`, commit a teammate's half-done file, hop branches, read `
 ```bash
 git clone https://github.com/Lio2K/kingdom-guard && cd kingdom-guard
 bash demo.sh                                   # same commit, before and after
-python3 -m unittest discover -p 'test_*.py'    # 28 tests, needs python3 and git
+python3 -m unittest discover -p 'test_*.py'    # 29 tests, needs python3 and git
 ```
 The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unrelated file. After: the guard blocks the bulk add, the secrets read, the branch switch and the out-of-scope commit, and allows the in-scope one.
 
@@ -65,5 +65,10 @@ Nothing is for sale. Tell us in an issue if the paid part would be useful to you
 - `kg.py` is run by the human or your orchestrator; an agent that can run it can also raise the cap (the guard protects the state file only from Write/Edit).
 - The spend cap relies on you logging spend; it does not read your billing.
 - Windows native shell is untested; use WSL.
+
+## Changes
+
+- **0.1.2:** `install.py` quotes the hook path, so it works when the clone is in a folder with spaces. If you installed from such a folder, run `python3 install.py` again.
+- **0.1.1:** same fix for the plugin hook.
 
 License: MIT (see `LICENSE`).
