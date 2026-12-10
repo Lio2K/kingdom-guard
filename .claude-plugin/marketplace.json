@@ -1,0 +1,7 @@
+{
+  "name": "kingdom-guard-marketplace",
+  "owner": {"name": "Lio2K"},
+  "plugins": [
+    {"name": "kingdom-guard", "source": "./", "description": "Guardrail hooks and minimal team governance (queue, paths per task, spend cap) for Claude Code."}
+  ]
+}
