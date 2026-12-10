@@ -1,6 +1,7 @@
 """Tests for kingdom-guard. Run: python3 -m unittest discover -s . -p 'test_*.py'"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -180,6 +181,20 @@ class Hook(Base):
 
     def test_garbage_input_never_breaks_the_session(self):
         self.assertEqual(self.run_hook("not json").returncode, 0)
+
+    def test_plugin_command_survives_spaces_in_path(self):
+        # unquoted, python3 cannot open the script and exits 2, which blocks every tool call
+        hooks = json.loads((HERE / "hooks" / "hooks.json").read_text())
+        command = hooks["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "plugin dir with spaces"
+            root.mkdir()
+            for name in ("guard.py", "config.default.json"):
+                shutil.copy(HERE / name, root / name)
+            ok = json.dumps({"tool_name": "Bash", "tool_input": {"command": "git status"}, "cwd": str(self.proj)})
+            p = subprocess.run(command, shell=True, input=ok, text=True, capture_output=True,
+                               env=dict(self.env, CLAUDE_PLUGIN_ROOT=str(root)))
+            self.assertEqual(p.returncode, 0, p.stderr)
 
 
 class Installer(unittest.TestCase):

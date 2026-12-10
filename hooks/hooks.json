@@ -3,7 +3,7 @@
     "PreToolUse": [
       {
         "matcher": "Bash|Read|Write|Edit|MultiEdit|NotebookEdit",
-        "hooks": [{"type": "command", "command": "python3 ${CLAUDE_PLUGIN_ROOT}/guard.py"}]
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/guard.py\""}]
       }
     ]
   }

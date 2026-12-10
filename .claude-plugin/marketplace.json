@@ -1,5 +1,6 @@
 {
   "name": "kingdom-guard-marketplace",
+  "description": "Marketplace for kingdom-guard, guardrail hooks for Claude Code agent teams.",
   "owner": {"name": "Lio2K"},
   "plugins": [
     {"name": "kingdom-guard", "source": "./", "description": "Guardrail hooks and minimal team governance (queue, paths per task, spend cap) for Claude Code."}
