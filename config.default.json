@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "add_all": true,
+    "commit_paths": true,
+    "branch_change": true,
+    "secret_read": true,
+    "write_outside_repo": true,
+    "spend_cap": true
+  },
+  "secret_globs": [".env", ".env.*", "id_rsa", "id_ed25519", "id_ecdsa", "credentials.json", "*.pem", "*.key", "*.kdbx", "*.p12", ".npmrc", ".netrc"],
+  "secret_allow": [".env.example", ".env.sample", ".env.template"],
+  "allow_write_dirs": ["/tmp"]
+}

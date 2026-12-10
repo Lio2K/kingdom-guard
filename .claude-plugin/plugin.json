@@ -1,0 +1,7 @@
+{
+  "name": "kingdom-guard",
+  "version": "0.1.0",
+  "description": "PreToolUse guardrails for Claude Code agent teams: no bulk git add, commits only inside declared paths, no branch changes, no secrets reads, no writes outside the repo, spend cap.",
+  "license": "MIT",
+  "keywords": ["hooks", "guardrails", "git", "team", "safety"]
+}
