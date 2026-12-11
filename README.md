@@ -1,8 +1,20 @@
+<p align="center"><img src="assets/banner.png" alt="kingdom-guard: guardrails for Claude Code agent teams" width="820"></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/license-MIT-ccff19?labelColor=0c0c0e" alt="MIT license">
+<img src="https://img.shields.io/badge/version-0.1.2-ccff19?labelColor=0c0c0e" alt="version 0.1.2">
+<img src="https://img.shields.io/badge/tests-29%20passing-ccff19?labelColor=0c0c0e" alt="29 tests passing">
+<img src="https://img.shields.io/badge/dependencies-none-ccff19?labelColor=0c0c0e" alt="no dependencies">
+<img src="https://img.shields.io/badge/network-none-ccff19?labelColor=0c0c0e" alt="no network, no telemetry">
+</p>
+
 # kingdom-guard
 
 Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.2.
 
 Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook that blocks these with exit code 2 and tells the agent why.
+
+<p align="center"><img src="assets/demo.svg" alt="Demo: bulk git add, secrets read, branch switch and out-of-scope commit are blocked; the in-scope commit is allowed" width="760"></p>
 
 ## Try it in 30 seconds (WSL, Linux, macOS)
 
@@ -15,7 +27,7 @@ The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unre
 
 ## Install
 
-- **As a plugin:** `/plugin marketplace add Lio2K/kingdom-guard`, then `/plugin install kingdom-guard`.
+- **As a plugin (one step, Claude Code 2.1.275+):** `/plugin install kingdom-guard --marketplace Lio2K/kingdom-guard`. On older versions: `/plugin marketplace add Lio2K/kingdom-guard`, then `/plugin install kingdom-guard`.
 - **Without plugins (any shell, incl. WSL):** `python3 install.py` writes the hook into `./.claude/settings.json` after saving `settings.json.bak-<timestamp>`; `--uninstall` removes only our entry; running it twice adds it once.
 
 ## Rules (all on by default; switch off in `.kingdom-guard.json`)
