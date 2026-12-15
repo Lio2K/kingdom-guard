@@ -182,6 +182,24 @@ class Hook(Base):
     def test_garbage_input_never_breaks_the_session(self):
         self.assertEqual(self.run_hook("not json").returncode, 0)
 
+    def test_session_start_prints_kg_path_and_never_blocks(self):
+        p = self.run_hook(json.dumps({"hook_event_name": "SessionStart", "cwd": str(self.proj)}))
+        self.assertEqual(p.returncode, 0)
+        self.assertIn(str(HERE / "kg.py"), p.stdout)
+        self.assertFalse((self.proj / ".kingdom-guard" / "blocks.jsonl").exists())
+
+    def test_session_start_runs_even_at_spend_cap(self):
+        kg.main(["cap", "1"])
+        kg.main(["spend", "5"])
+        p = self.run_hook(json.dumps({"hook_event_name": "SessionStart", "cwd": str(self.proj)}))
+        self.assertEqual(p.returncode, 0)
+
+    def test_plugin_hooks_register_session_start(self):
+        hooks = json.loads((HERE / "hooks" / "hooks.json").read_text())
+        command = hooks["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+        self.assertIn("${CLAUDE_PLUGIN_ROOT}/guard.py", command)
+        self.assertIn("PreToolUse", hooks["hooks"])
+
     def test_plugin_command_survives_spaces_in_path(self):
         # unquoted, python3 cannot open the script and exits 2, which blocks every tool call
         hooks = json.loads((HERE / "hooks" / "hooks.json").read_text())

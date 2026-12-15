@@ -261,6 +261,10 @@ def main():
         data = json.load(sys.stdin)
     except ValueError:
         return 0  # not our payload: never break the session
+    if data.get("hook_event_name") == "SessionStart":
+        # stdout of a SessionStart hook reaches the session: a plugin user learns where kg.py is without cloning.
+        print('kingdom-guard is active. Team commands (queue, paths per task, spend cap): python3 "%s" add|next|done|spend|cap|status. Run them from the project folder; do not raise the cap yourself.' % (Path(__file__).resolve().parent / "kg.py"))
+        return 0
     reason = check(data)
     if reason:
         log_block(project_dir(data), data, reason)

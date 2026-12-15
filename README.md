@@ -2,15 +2,15 @@
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-ccff19?labelColor=0c0c0e" alt="MIT license">
-<img src="https://img.shields.io/badge/version-0.1.2-ccff19?labelColor=0c0c0e" alt="version 0.1.2">
-<img src="https://img.shields.io/badge/tests-29%20passing-ccff19?labelColor=0c0c0e" alt="29 tests passing">
+<img src="https://img.shields.io/badge/version-0.1.3-ccff19?labelColor=0c0c0e" alt="version 0.1.3">
+<img src="https://img.shields.io/badge/tests-32%20passing-ccff19?labelColor=0c0c0e" alt="32 tests passing">
 <img src="https://img.shields.io/badge/dependencies-none-ccff19?labelColor=0c0c0e" alt="no dependencies">
 <img src="https://img.shields.io/badge/network-none-ccff19?labelColor=0c0c0e" alt="no network, no telemetry">
 </p>
 
 # kingdom-guard
 
-Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.2.
+Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.3.
 
 Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook that blocks these with exit code 2 and tells the agent why.
 
@@ -21,8 +21,11 @@ Agents run `git add .`, commit a teammate's half-done file, hop branches, read `
 ```bash
 git clone https://github.com/Lio2K/kingdom-guard && cd kingdom-guard
 bash demo.sh                                   # same commit, before and after
-python3 -m unittest discover -p 'test_*.py'    # 29 tests, needs python3 and git
+python3 -m unittest discover -p 'test_*.py'    # 32 tests, needs python3 and git
 ```
+More: [Stop Claude Code from running `git add .`](docs/git-add-dot.md).
+More: [Keep Claude Code away from your secret files](docs/secret-files.md).
+
 The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unrelated file. After: the guard blocks the bulk add, the secrets read, the branch switch and the out-of-scope commit, and allows the in-scope one.
 
 ## Install
@@ -45,7 +48,7 @@ Config (`.kingdom-guard.json`, merged over `config.default.json`): `rules`, `sec
 
 ## Team governance: `kg.py`
 
-Installed as a plugin? You still need to clone this repo to use `kg.py`, and run it from your project's folder (`python3 /path/to/kingdom-guard/kg.py …`). The commands below use the short form.
+Installed as a plugin? No clone needed: since 0.1.3 each session starts with a note that gives Claude the exact path of `kg.py` inside the plugin, so ask "where is kg.py?" or "queue a task for src/auth". Run it from your project's folder (`python3 /path/to/kingdom-guard/kg.py …`). The commands below use the short form.
 
 ```bash
 python3 kg.py add "fix login" --paths src/auth,docs/auth.md   # queue a task with its paths
@@ -80,6 +83,7 @@ Nothing is for sale. Tell us in an issue if the paid part would be useful to you
 
 ## Changes
 
+- **0.1.3:** plugin users no longer need to clone the repo to use `kg.py`: a `SessionStart` hook tells the session where `kg.py` lives. Blocking rules are unchanged. See `CHANGELOG.md`.
 - **0.1.2:** `install.py` quotes the hook path, so it works when the clone is in a folder with spaces. If you installed from such a folder, run `python3 install.py` again.
 - **0.1.1:** same fix for the plugin hook.
 
