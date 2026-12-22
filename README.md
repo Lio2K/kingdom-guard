@@ -1,20 +1,31 @@
-<p align="center"><img src="assets/banner.png" alt="kingdom-guard: guardrails for Claude Code agent teams" width="820"></p>
-
-<p align="center">
-<img src="https://img.shields.io/badge/license-MIT-ccff19?labelColor=0c0c0e" alt="MIT license">
-<img src="https://img.shields.io/badge/version-0.1.3-ccff19?labelColor=0c0c0e" alt="version 0.1.3">
-<img src="https://img.shields.io/badge/tests-32%20passing-ccff19?labelColor=0c0c0e" alt="32 tests passing">
-<img src="https://img.shields.io/badge/dependencies-none-ccff19?labelColor=0c0c0e" alt="no dependencies">
-<img src="https://img.shields.io/badge/network-none-ccff19?labelColor=0c0c0e" alt="no network, no telemetry">
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/header-mobile-still.webp">
+  <img src="assets/header-still.webp" width="100%" alt="kingdom-guard. Stops agent mistakes before they reach the repo. Three commands, git add ., cat .env and git checkout -b rogue, hit a red slot in a metal plate and stop there. The fourth, git commit -- src/app.py, goes through the gap and reaches the repo.">
+</picture>
 </p>
 
 # kingdom-guard
 
-Guardrail hooks and minimal team governance for Claude Code agents. MIT, standard-library Python, no network, no telemetry. v0.1.3.
+v0.1.3 · 32 of 32 tests · MIT · standard-library Python, no network, no telemetry
 
-Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook that blocks these with exit code 2 and tells the agent why.
+Agents run `git add .`, commit a teammate's half-done file, hop branches, read `.env` or write outside the repo. kingdom-guard is a `PreToolUse` hook for Claude Code that blocks these with exit code 2 and tells the agent why.
 
-<p align="center"><img src="assets/demo.svg" alt="Demo: bulk git add, secrets read, branch switch and out-of-scope commit are blocked; the in-scope commit is allowed" width="760"></p>
+What the agent gets back, from `demo.sh` (trimmed):
+
+```text
+$ git add .
+kingdom-guard: Blocked: bulk `git add` stages other people's work and secrets. Add each path by name…
+   -> BLOCKED (exit 2)
+$ cat .env
+kingdom-guard: Blocked: .env looks like a secrets file. Ask the owner for the value; never read it.
+   -> BLOCKED (exit 2)
+$ git checkout -b rogue
+kingdom-guard: Blocked: stay on the current branch (team rule: one branch, small commits).
+   -> BLOCKED (exit 2)
+$ git add src/app.py && git commit -m 'fix app' -- src/app.py   (what the guard allows)
+   -> allowed (exit 0)
+```
 
 ## Try it in 30 seconds (WSL, Linux, macOS)
 
@@ -88,3 +99,5 @@ Nothing is for sale. Tell us in an issue if the paid part would be useful to you
 - **0.1.1:** same fix for the plugin hook.
 
 License: MIT (see `LICENSE`).
+
+<sub>Header photo: One Idea LLC, CC0. The red light is added.</sub>
