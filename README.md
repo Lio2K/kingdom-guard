@@ -1,7 +1,9 @@
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/header-mobile-still.webp">
-  <img src="assets/header-still.webp" width="100%" alt="kingdom-guard. Stops agent mistakes before they reach the repo. Three commands, git add ., cat .env and git checkout -b rogue, hit a red slot in a metal plate and stop there. The fourth, git commit -- src/app.py, goes through the gap and reaches the repo.">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/header-mobile-still.webp">
+  <source media="(max-width: 600px)" srcset="assets/header-mobile.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-still.webp">
+  <img src="assets/header.webp" width="100%" alt="kingdom-guard. Stops agent mistakes before they reach the repo. Three commands, git add ., cat .env and git checkout -b rogue, hit a red slot in a metal plate and stop there. The fourth, git commit -- src/app.py, goes through the gap and reaches the repo.">
 </picture>
 </p>
 
