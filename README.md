@@ -36,8 +36,8 @@ git clone https://github.com/Lio2K/kingdom-guard && cd kingdom-guard
 bash demo.sh                                   # same commit, before and after
 python3 -m unittest discover -p 'test_*.py'    # 32 tests, needs python3 and git
 ```
-More: [Stop Claude Code from running `git add .`](docs/git-add-dot.md).
-More: [Keep Claude Code away from your secret files](docs/secret-files.md).
+
+More: [Stop Claude Code from running `git add .`](docs/git-add-dot.md) and [Keep Claude Code away from your secret files](docs/secret-files.md).
 
 The demo uses a throwaway repo. Before: `git add .` commits a `.env` and an unrelated file. After: the guard blocks the bulk add, the secrets read, the branch switch and the out-of-scope commit, and allows the in-scope one.
 
@@ -87,7 +87,7 @@ State is one file, `.kingdom-guard/state.json`; blocked calls are logged in `.ki
 
 Nothing is for sale. Tell us in an issue if the paid part would be useful to you; that is how we decide whether to build it.
 
-## Limits (v0.1, honest)
+## Limits
 
 - The hook inspects the command text; a determined agent can obfuscate a command. It stops mistakes, not attacks.
 - `kg.py` is run by the human or your orchestrator; an agent that can run it can also raise the cap (the guard protects the state file only from Write/Edit).
@@ -100,6 +100,6 @@ Nothing is for sale. Tell us in an issue if the paid part would be useful to you
 - **0.1.2:** `install.py` quotes the hook path, so it works when the clone is in a folder with spaces. If you installed from such a folder, run `python3 install.py` again.
 - **0.1.1:** same fix for the plugin hook.
 
-License: MIT (see `LICENSE`).
+License: MIT (see `LICENSE`). By Lio · [github.com/Lio2K](https://github.com/Lio2K)
 
 <sub>Header photo: One Idea LLC, CC0. The red light is added.</sub>

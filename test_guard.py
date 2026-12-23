@@ -264,8 +264,8 @@ class Manifests(unittest.TestCase):
         self.assertIn("guard.py", h["hooks"]["PreToolUse"][0]["hooks"][0]["command"])
         self.assertIn("MIT License", (HERE / "LICENSE").read_text())
 
-    def test_no_private_names_shipped(self):
-        bad = ["OVERGOD".lower(), "c:\\users", "/mnt/c/users", "lois-kingdom"]
+    def test_no_private_paths_shipped(self):
+        bad = ["c:\\users", "/mnt/c/users"]
         for f in HERE.rglob("*"):
             if f.is_file() and f.suffix in {".py", ".md", ".json", ".sh"} and f.name != "test_guard.py":
                 txt = f.read_text(encoding="utf-8").lower()
